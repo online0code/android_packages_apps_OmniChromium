@@ -76,13 +76,13 @@ include $(BUILD_PREBUILT)
 
 # Use the classic chromium version and copy to the product dir
 include $(CLEAR_VARS)
-LOCAL_MODULE       := Chromium
+LOCAL_MODULE       := ChromeModernPublic
 LOCAL_MODULE_TAGS  := optional
 LOCAL_MODULE_CLASS := APPS
 LOCAL_PRODUCT_MODULE := true
 #LOCAL_MODULE_PATH  := $(TARGET_OUT_APPS)
 LOCAL_MULTILIB := both
-LOCAL_CERTIFICATE := $(DEFAULT_SYSTEM_DEV_CERTIFICATE)
+LOCAL_CERTIFICATE := PRESIGNED
 
 LOCAL_MODULE_TARGET_ARCH := arm arm64
 my_src_arch := $(call get-prebuilt-src-arch,$(LOCAL_MODULE_TARGET_ARCH))
@@ -91,12 +91,12 @@ include $(BUILD_PREBUILT)
 
 # Use the classic webview version and copy to the product dir
 include $(CLEAR_VARS)
-LOCAL_MODULE       := webview
+LOCAL_MODULE       := SystemWebView
 LOCAL_MODULE_TAGS  := optional
 LOCAL_MODULE_CLASS := APPS
 LOCAL_PRODUCT_MODULE := true
 LOCAL_MULTILIB := both
-LOCAL_CERTIFICATE := $(DEFAULT_SYSTEM_DEV_CERTIFICATE)
+LOCAL_CERTIFICATE := PRESIGNED
 LOCAL_REQUIRED_MODULES := \
         libwebviewchromium_loader \
         libwebviewchromium_plat_support
