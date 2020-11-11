@@ -18,76 +18,39 @@
 
 LOCAL_PATH:= $(call my-dir)
 
-include $(CLEAR_VARS)
-LOCAL_MODULE := TrichromeLibrary
-LOCAL_MODULE_TAGS := optional
-LOCAL_MODULE_CLASS := APPS
-LOCAL_PRODUCT_MODULE := true
-#LOCAL_MODULE_PATH  := $(TARGET_OUT_APPS)
-LOCAL_MULTILIB := both
-LOCAL_CERTIFICATE := $(DEFAULT_SYSTEM_DEV_CERTIFICATE)
+#include $(CLEAR_VARS)
+#LOCAL_MODULE := TrichromeLibrary
+#LOCAL_MODULE_TAGS := optional
+#LOCAL_MODULE_CLASS := APPS
+#LOCAL_PRODUCT_MODULE := true
+#LOCAL_MULTILIB := both
+#LOCAL_CERTIFICATE := $(DEFAULT_SYSTEM_DEV_CERTIFICATE)
 
-LOCAL_MODULE_TARGET_ARCH := arm64
-my_src_arch := $(call get-prebuilt-src-arch,$(LOCAL_MODULE_TARGET_ARCH))
-LOCAL_SRC_FILES := prebuilt/$(my_src_arch)/TrichromeLibrary.apk
+#LOCAL_MODULE_TARGET_ARCH := arm64
+#my_src_arch := $(call get-prebuilt-src-arch,$(LOCAL_MODULE_TARGET_ARCH))
+#LOCAL_SRC_FILES := prebuilt/$(my_src_arch)/TrichromeLibrary.apk
 
-LOCAL_PREBUILT_JNI_LIBS_arm := @lib/armeabi-v7a/libmonochrome.so
-#LOCAL_PREBUILT_JNI_LIBS_arm64 := @lib/arm64-v8a/libmonochrome.so
-include $(BUILD_PREBUILT)
+#LOCAL_PREBUILT_JNI_LIBS_arm := @lib/armeabi-v7a/libmonochrome.so
+#include $(BUILD_PREBUILT)
 
-include $(CLEAR_VARS)
-LOCAL_MODULE       := TrichromeWebView
-LOCAL_MODULE_TAGS  := optional
-LOCAL_MODULE_CLASS := APPS
-LOCAL_PRODUCT_MODULE := true
-#LOCAL_MODULE_PATH  := $(TARGET_OUT_APPS)
-LOCAL_MULTILIB := both
-LOCAL_CERTIFICATE := $(DEFAULT_SYSTEM_DEV_CERTIFICATE)
-LOCAL_REQUIRED_MODULES := \
+#include $(CLEAR_VARS)
+#LOCAL_MODULE       := TrichromeWebView
+#LOCAL_MODULE_TAGS  := optional
+#LOCAL_PRODUCT_MODULE := true
+#LOCAL_MULTILIB := both
+#LOCAL_CERTIFICATE := $(DEFAULT_SYSTEM_DEV_CERTIFICATE)
+#LOCAL_REQUIRED_MODULES := \
         libwebviewchromium_loader \
         libwebviewchromium_plat_support
 
 #LOCAL_REQUIRED_MODULES += TrichromeLibrary
 
-LOCAL_MODULE_TARGET_ARCH := arm arm64
-my_src_arch := $(call get-prebuilt-src-arch,$(LOCAL_MODULE_TARGET_ARCH))
-LOCAL_SRC_FILES := prebuilt/$(my_src_arch)/TrichromeWebView.apk
+#LOCAL_MODULE_TARGET_ARCH := arm arm64
+#my_src_arch := $(call get-prebuilt-src-arch,$(LOCAL_MODULE_TARGET_ARCH))
+#LOCAL_SRC_FILES := prebuilt/$(my_src_arch)/TrichromeWebView.apk
 
-#LOCAL_PREBUILT_JNI_LIBS_arm := @lib/armeabi-v7a/libmonochrome.so
-LOCAL_PREBUILT_JNI_LIBS_arm64 := @lib/arm64-v8a/libmonochrome.so
-include $(BUILD_PREBUILT)
-
-
-include $(CLEAR_VARS)
-LOCAL_MODULE := TrichromeChrome
-LOCAL_MODULE_TAGS := optional
-LOCAL_MODULE_CLASS := APPS
-LOCAL_PRODUCT_MODULE := true
-#LOCAL_MODULE_PATH  := $(TARGET_OUT_APPS)
-LOCAL_MULTILIB := both
-LOCAL_CERTIFICATE := $(DEFAULT_SYSTEM_DEV_CERTIFICATE)
-#LOCAL_REQUIRED_MODULES := \
-	TrichromeLibrary
-
-LOCAL_MODULE_TARGET_ARCH := arm64
-my_src_arch := $(call get-prebuilt-src-arch,$(LOCAL_MODULE_TARGET_ARCH))
-LOCAL_SRC_FILES := prebuilt/$(my_src_arch)/TrichromeChrome.apk
-include $(BUILD_PREBUILT)
-
-# Use the classic chromium version and copy to the product dir
-include $(CLEAR_VARS)
-LOCAL_MODULE       := ChromeModernPublic
-LOCAL_MODULE_TAGS  := optional
-LOCAL_MODULE_CLASS := APPS
-LOCAL_PRODUCT_MODULE := true
-#LOCAL_MODULE_PATH  := $(TARGET_OUT_APPS)
-LOCAL_MULTILIB := both
-LOCAL_CERTIFICATE := PRESIGNED
-
-LOCAL_MODULE_TARGET_ARCH := arm arm64
-my_src_arch := $(call get-prebuilt-src-arch,$(LOCAL_MODULE_TARGET_ARCH))
-LOCAL_SRC_FILES := prebuilt/$(my_src_arch)/ChromeModernPublic.apk
-include $(BUILD_PREBUILT)
+#LOCAL_PREBUILT_JNI_LIBS_arm64 := @lib/arm64-v8a/libmonochrome.so
+#include $(BUILD_PREBUILT)
 
 # Use the classic webview version and copy to the product dir
 include $(CLEAR_VARS)
