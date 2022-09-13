@@ -16,6 +16,21 @@
 
 // Install the prebuilt webview apk.
 
+package {
+    default_applicable_licenses: ["system-webview_license"],
+}
+
+// Added automatically by a large-scale-change
+// See: http://go/android-license-faq
+license {
+    name: "system-webview_license",
+    visibility: [":__subpackages__"],
+    license_kinds: [
+        "SPDX-license-identifier-Unicode-DFS",
+    ],
+    // large-scale-change unable to identify any license_text files
+}
+
 android_app_import {
     name: "SystemWebView",
     product_specific: true,
