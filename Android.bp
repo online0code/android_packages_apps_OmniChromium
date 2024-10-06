@@ -40,6 +40,10 @@ android_app_import {
         "libwebviewchromium_plat_support",
     ],
 
+    optional_uses_libs: [
+        "androidx.window.extensions",
+    ],
+
     arch: {
         arm64: {
             apk: "prebuilt/arm64/SystemWebView.apk",
